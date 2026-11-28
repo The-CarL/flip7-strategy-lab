@@ -12,7 +12,8 @@ import { summarizeCases } from "./flip-three-study.ts";
 import type { CasePanel, FlipCase } from "./flip-three-study.ts";
 import { Game } from "./game.ts";
 import type { Event } from "./game.ts";
-import { FEATURES, loadModels } from "./models.ts";
+import { FEATURES } from "./models.ts";
+import { loadModels } from "./model-file.ts";
 import { BASE_POLICIES, TABLETOP } from "./strategies.ts";
 
 type Protocol = {

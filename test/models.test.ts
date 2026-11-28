@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { loadModels, predict } from "../src/models.ts";
+import { predict } from "../src/models.ts";
+import { loadModels } from "../src/model-file.ts";
 
 test("exported TypeScript inference agrees with Python for each trained model", () => {
   const path = new URL("../models/trained.json", import.meta.url);

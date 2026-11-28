@@ -6,7 +6,7 @@ import { features, learnedPolicy } from "./models.ts";
 import { BASE_POLICIES } from "./strategies.ts";
 import type { Policy } from "./strategies.ts";
 
-type Models = ReturnType<typeof import("./models.ts").loadModels>;
+type Models = ReturnType<typeof import("./models.ts").parseModels>;
 
 export function getPolicy(name: string, artifact?: Models): Policy {
   for (const preference of FLIP_PREFERENCES) {

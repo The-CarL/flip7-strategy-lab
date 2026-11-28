@@ -4,7 +4,7 @@ import { CARD_COUNTS, FLIP_THREE, FREEZE, LAST_NUMBER, Random } from "../src/car
 import { getPolicy } from "../src/experiments.ts";
 import { FLIP_PREFERENCES, threeDrawBustRisk } from "../src/flip-three.ts";
 import { Game, HIT } from "../src/game.ts";
-import { loadModels } from "../src/models.ts";
+import { loadModels } from "../src/model-file.ts";
 import type { DecisionKind, View } from "../src/game.ts";
 
 function openingFlip(): View {

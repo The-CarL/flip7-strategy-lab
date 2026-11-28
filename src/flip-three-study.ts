@@ -3,9 +3,9 @@ import { getPolicy, match } from "./experiments.ts";
 import { opponentFlipView, threeDrawBustRisk } from "./flip-three.ts";
 import { Game, roundScore, WIN_SCORE } from "./game.ts";
 import type { View } from "./game.ts";
-import type { loadModels } from "./models.ts";
+import type { parseModels } from "./models.ts";
 
-type Models = ReturnType<typeof loadModels>;
+type Models = ReturnType<typeof parseModels>;
 type Snapshot = { game: Game; view: View };
 export type CasePanel = { seed: number; matches: number; worlds: number; tables: string[][] };
 type Score = { win: number; points: number; bust: number; flip: number };

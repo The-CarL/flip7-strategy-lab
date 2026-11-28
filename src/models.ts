@@ -1,5 +1,4 @@
 import { FREEZE } from "./cards.ts";
-import { readFileSync } from "node:fs";
 import { HIT, roundScore, STAY } from "./game.ts";
 import type { View } from "./game.ts";
 import { duplicateRisk, hitValue, referenceCounts, sharedTarget } from "./strategies.ts";
@@ -86,8 +85,8 @@ export function predict(model: Model, input: number[]): number {
   return current[0];
 }
 
-export function loadModels(path: string): Artifact {
-  const artifact: Artifact = JSON.parse(readFileSync(path, "utf8"));
+export function parseModels(json: string): Artifact {
+  const artifact: Artifact = JSON.parse(json);
   if (JSON.stringify(artifact.features) !== JSON.stringify(FEATURES)) {
     throw new Error("The model artifact uses an incompatible feature schema.");
   }

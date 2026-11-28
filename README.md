@@ -6,6 +6,18 @@ A reproducible Flip 7 strategy lab for benchmarking tabletop rules, card countin
 
 **In the lab, the card counter led every panel in the main study.** Card counting improved win rate over the same scoring logic using baseline card frequencies. The tree and neural net performed better when trained on round points than when trained on match wins. [Results and experiment design](reports/README.md)
 
+## Browser app
+
+The web app runs paired bot tournaments, seeded replay inspection, and the Flip Three decision explorer in your browser. The simulation worker loads the same engine and trained model asset as the command-line lab.
+
+```sh
+npm ci
+npm run web:build
+python3 -m http.server 4176 --bind 127.0.0.1 --directory dist
+```
+
+Open `http://127.0.0.1:4176/`. The build is a static directory and uses no application server. [Hosting and verification notes](ENGINEERING.md)
+
 ## Run the lab
 
 Use Node 24 or later. The simulator, tournament runner, and exported models run with the Node standard library. Python is used to train new models.
