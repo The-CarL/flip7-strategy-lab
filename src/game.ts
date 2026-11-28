@@ -117,12 +117,12 @@ export class Game {
 
   // The current deck composition is determined by the public deal and discard history.
   // Reshuffle its ordering and use an independent stream for all later reshuffles.
-  fork(seed: number): Game {
+  fork(seed: number, trace?: Trace): Game {
     const state = structuredClone(this.state);
     const random = new Random(seed);
     state.deck = state.deckCounts.flatMap((count, card) => Array<number>(count).fill(card));
     random.shuffle(state.deck);
-    return new Game(state, random);
+    return new Game(state, random, trace);
   }
 
   view(): View {

@@ -7,6 +7,9 @@ import { gzipSync } from "node:zlib";
 import { mixSeed } from "./cards.ts";
 import { generate, getPolicy, league, match, summarize } from "./experiments.ts";
 import type { MatchBlock, Panel } from "./experiments.ts";
+import { FLIP_PREFERENCES } from "./flip-three.ts";
+import { summarizeCases } from "./flip-three-study.ts";
+import type { CasePanel, FlipCase } from "./flip-three-study.ts";
 import { Game } from "./game.ts";
 import type { Event } from "./game.ts";
 import { FEATURES, loadModels } from "./models.ts";
@@ -20,6 +23,8 @@ type Protocol = {
   comparisons: [string, string][];
 };
 
+type FlipProtocol = { panels: Array<Panel & { policies: string[] }>; situations: CasePanel[] };
+
 const command = process.argv[2];
 const { values } = parseArgs({
   args: process.argv.slice(3),
@@ -28,9 +33,12 @@ const { values } = parseArgs({
     blocks: { type: "string" }, players: { type: "string" }, dealer: { type: "string" },
     agents: { type: "string" }, opponents: { type: "string" }, out: { type: "string" },
     models: { type: "string", default: "models/trained.json" },
-    protocol: { type: "string", default: "reports/protocol.json" },
+    protocol: { type: "string" },
   },
 });
+
+const protocolPath = values.protocol ??
+  (command === "flip-three-study" ? "reports/flip-three/protocol.json" : "reports/protocol.json");
 
 function integer(value: string | undefined, fallback: number, min = 0): number {
   const number = value === undefined ? fallback : Number(value);
@@ -50,7 +58,8 @@ function emit(value: unknown): void {
 }
 
 function modelsFor(names: readonly string[]) {
-  return names.some(name => !Object.hasOwn(BASE_POLICIES, name)) ? loadModels(values.models) : undefined;
+  return names.some(name => !Object.hasOwn(BASE_POLICIES, name.replace(/-flip-(self|other|rule|risk)$/, "")))
+    ? loadModels(values.models) : undefined;
 }
 
 function pairedComparisons(names: string[]): [string, string][] {
@@ -61,10 +70,10 @@ function digest(path: string): string {
   return createHash("sha256").update(readFileSync(path)).digest("hex");
 }
 
-function runPanel(panel: Panel, names: readonly string[]): Promise<MatchBlock[]> {
+function runWorker<Result>(data: object): Promise<Result> {
   return new Promise((resolve, reject) => {
     const worker = new Worker(new URL("./study-worker.ts", import.meta.url), {
-      workerData: { panel, names, models: values.models },
+      workerData: { ...data, models: values.models },
     });
     worker.once("message", resolve);
     worker.once("error", reject);
@@ -85,19 +94,56 @@ async function study(protocol: Protocol) {
 
   process.stderr.write(`Development selected ${nominee}. Running ${protocol.panels.length} held-out panels.\n`);
   const panels = await Promise.all(protocol.panels.map(async panel => {
-    const blocks = await runPanel(panel, protocol.policies);
+    const blocks = await runWorker<MatchBlock[]>({ panel, names: protocol.policies });
     const summary = summarize(panel, protocol.policies, blocks, comparisons);
     process.stderr.write(`${panel.name}: ${summary.games.toLocaleString("en-US")} matches\n`);
     return { summary, blocks };
   }));
 
   const summary = {
-    inputs: { protocolSha256: digest(values.protocol), modelsSha256: digest(values.models) },
+    inputs: { protocolSha256: digest(protocolPath), modelsSha256: digest(values.models) },
     nominee, selection, panels: panels.map(panel => panel.summary),
   };
   save(join(output, "results.json"), JSON.stringify(summary, null, 2) + "\n");
   save(join(output, "seed-blocks.json.gz"), gzipSync(JSON.stringify({
     development: dev, panels: panels.map(panel => panel.blocks),
+  })));
+}
+
+
+async function flipThreeStudy(protocol: FlipProtocol) {
+  const output = values.out ?? "work/flip-three";
+  const casesTask = Promise.all(protocol.situations.map(async situations => {
+    const cases = await runWorker<FlipCase[]>({ situations });
+    process.stderr.write(`Compared ${cases.length.toLocaleString("en-US")} optional Flip Three decisions from seed ${situations.seed}.\n`);
+    return cases;
+  }));
+  const panelsTask = Promise.all(protocol.panels.map(async panel => {
+    const names = panel.policies.flatMap(name => [name, ...FLIP_PREFERENCES.map(pref => `${name}-flip-${pref}`)]);
+    const comparisons = panel.policies.flatMap(name => [
+      [`${name}-flip-self`, `${name}-flip-other`],
+      [`${name}-flip-rule`, `${name}-flip-other`],
+      [`${name}-flip-risk`, `${name}-flip-other`],
+      [`${name}-flip-rule`, name],
+      [`${name}-flip-risk`, name],
+    ] as const);
+    const blocks = await runWorker<MatchBlock[]>({ panel, names });
+    const summary = summarize(panel, names, blocks, comparisons);
+    process.stderr.write(`${panel.name}: ${summary.games.toLocaleString("en-US")} matches\n`);
+    return { summary, blocks };
+  }));
+  const [cases, panels] = await Promise.all([casesTask, panelsTask]);
+  save(join(output, "results.json"), JSON.stringify({
+    inputs: { protocolSha256: digest(protocolPath), modelsSha256: digest(values.models) },
+    panels: panels.map(item => item.summary),
+    situations: protocol.situations.map((panel, index) => ({
+      seed: panel.seed, sourceMatches: panel.matches, decisions: cases[index].length,
+      continuations: 2 * cases[index].length * panel.worlds,
+      ...summarizeCases(cases[index], panel.tables.length),
+    })),
+  }, null, 2) + "\n");
+  save(join(output, "seed-blocks.json.gz"), gzipSync(JSON.stringify({
+    panels: panels.map(item => item.blocks), situations: cases,
   })));
 }
 
@@ -126,7 +172,7 @@ switch (command) {
     break;
   }
   case "generate": {
-    const protocol: Protocol = JSON.parse(readFileSync(values.protocol, "utf8"));
+    const protocol: Protocol = JSON.parse(readFileSync(protocolPath, "utf8"));
     const seed = integer(values.seed, protocol.training.seed);
     const matches = integer(values.matches, protocol.training.matches, 1);
     const worlds = integer(values.worlds, protocol.training.worlds, 1);
@@ -138,10 +184,15 @@ switch (command) {
     break;
   }
   case "study": {
-    const protocol: Protocol = JSON.parse(readFileSync(values.protocol, "utf8"));
+    const protocol: Protocol = JSON.parse(readFileSync(protocolPath, "utf8"));
     await study(protocol);
     break;
   }
+  case "flip-three-study": {
+    const protocol: FlipProtocol = JSON.parse(readFileSync(protocolPath, "utf8"));
+    await flipThreeStudy(protocol);
+    break;
+  }
   default:
-    throw new Error("Choose replay, tournament, generate, or study.");
+    throw new Error("Choose replay, tournament, generate, study, or flip-three-study.");
 }

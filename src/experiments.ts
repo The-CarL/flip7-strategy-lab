@@ -1,6 +1,7 @@
 import { Game } from "./game.ts";
 import type { Result, View } from "./game.ts";
 import { mixSeed, Random } from "./cards.ts";
+import { FLIP_PREFERENCES, withFlipPreference } from "./flip-three.ts";
 import { features, learnedPolicy } from "./models.ts";
 import { BASE_POLICIES } from "./strategies.ts";
 import type { Policy } from "./strategies.ts";
@@ -8,6 +9,10 @@ import type { Policy } from "./strategies.ts";
 type Models = ReturnType<typeof import("./models.ts").loadModels>;
 
 export function getPolicy(name: string, artifact?: Models): Policy {
+  for (const preference of FLIP_PREFERENCES) {
+    const suffix = `-flip-${preference}`;
+    if (name.endsWith(suffix)) return withFlipPreference(getPolicy(name.slice(0, -suffix.length), artifact), preference);
+  }
   if (Object.hasOwn(BASE_POLICIES, name)) return BASE_POLICIES[name];
   const model = name.replace(/-targets$/, "");
   if (artifact && Object.hasOwn(artifact.models, model)) {

@@ -15,6 +15,8 @@ Hit whenever your strategy's Stay condition is unmet. Use the same rules once fo
 - Give a spare **Second Chance** to the eligible opponent with the lowest match score.
 - Break targeting ties clockwise. If you are the only active player, play Freeze or Flip Three on yourself.
 
+**Optional endgame choice.** Consider taking Flip Three yourself if a player has already banked at least 200 and you would lose at your current score. Use the same action rule in both matches of a tabletop comparison. [Flip Three study](../reports/flip-three/README.md)
+
 **An example for Watch the High Cards** · With 3, 8 and 11, Stay. With 3, 5 and 11, Hit. With a Second Chance, Hit in either case.
 
 ## Try two rules with the same group

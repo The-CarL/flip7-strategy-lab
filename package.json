@@ -12,6 +12,7 @@
     "replay": "node src/cli.ts replay",
     "tournament": "node src/cli.ts tournament",
     "study": "node src/cli.ts study",
+    "flip-three-study": "node src/cli.ts flip-three-study",
     "generate": "node src/cli.ts generate"
   },
   "devDependencies": {

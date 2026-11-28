@@ -6,6 +6,8 @@
 
 **Round points were the better training target in this experiment.** The round-trained neural net beat the match-trained version by 6.98 and 8.20 points in the two four-player panels. The same pattern held for the decision tree. In a fresh targeting follow-up, the round-trained models finished close to the tabletop rule. [Training metrics](training.json) · [Targeting results](targeting/results.json)
 
+The separate Flip Three study tests self-targeting across all 17 base policies and replays individual decisions both ways. [Flip Three targeting study](flip-three/README.md)
+
 ## Main league
 
 Entries give the focal policy's match win rate against each panel's fixed mix of opponents. The four columns contain 61,440, 46,080, 17,280, and 34,560 complete matches respectively. All match ties were played through to a sole winner.

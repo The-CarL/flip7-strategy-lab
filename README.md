@@ -31,6 +31,24 @@ The tournament rotates each focal policy through every seat against the same opp
 | `count-targets` | Uses the same counted Hit/Stay rule and adds separate targeting logic that considers opponents' scores, Flip 7 threats, and an estimate of forced-draw bust risk. |
 | `tree-round`, `tree-match`, `mlp-round`, `mlp-match` | Rank legal choices using a trained decision tree or neural network. The suffix denotes the training target. These policies use the shared targeting rule by default. Add `-targets` to use the model for targeting too. |
 
+## Flip Three targeting
+
+Append a suffix to any strategy ID to change its voluntary Flip Three choice. The strategy still makes its usual Hit/Stay decisions and handles the other action cards as before.
+
+| Suffix | When it takes Flip Three itself |
+|---|---|
+| `-flip-self` | Whenever it can. |
+| `-flip-other` | Only when it is the last active player. |
+| `-flip-rule` | On zero or one number card with none 8 or higher, or with Second Chance and either zero to three numbers or exactly six. |
+| `-flip-risk` | Uses the remaining deck mix, live opponents, and match score to decide whether three forced draws are worth the risk. |
+
+```sh
+npm run tournament -- --agents watch-high-flip-self,watch-high-flip-other,watch-high-flip-rule --blocks 128 --out work/flip-three-comparison.json
+npm run flip-three-study -- --out work/flip-three
+```
+
+The study compares these variants in full matches and tests the same voluntary decision both ways on matched deals. [Flip Three results](reports/flip-three/README.md)
+
 ## Reproduce the experiments
 
 ```sh
