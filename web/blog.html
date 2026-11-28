@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How the Flip 7 Strategy Lab bots decide when to hit, stay, and take Flip Three.">
+  <meta name="theme-color" content="#f7f4ec">
+  <title>Strategy blog · Flip 7 Strategy Lab</title>
+  <link rel="icon" href="./icon.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="./"><span class="mark" aria-hidden="true">7</span> Flip 7 <span>Strategy Lab</span></a>
+      <nav aria-label="Main">
+        <a href="./#replay">Matchups</a>
+        <a href="./coach.html">Table coach</a>
+        <a href="./blog.html" aria-current="page">Strategy blog</a>
+      </nav>
+      <a class="header-source" href="./tabletop.pdf">Print the rules</a>
+    </div>
+  </header>
+  <main id="main" class="frame">
+    <article class="blog-article">
+      <header class="page-intro">
+        <h1>What we learned playing <em>Flip 7</em></h1>
+        <p>How every strategy makes a decision, which rules held up, and when the data favors taking Flip Three yourself.</p>
+      </header>
+      <nav class="article-nav" aria-label="Article">
+        <a href="#table-rules">Tabletop rules</a>
+        <a href="#strategies">All bot strategies</a>
+        <a href="#results">Benchmark results</a>
+        <a href="#flip-three">Flip Three</a>
+      </nav>
+
+      <section id="table-rules">
+        <h2>Three rules you can play by hand</h2>
+        <p>Suppose your cards are 3, 8, and 11. You have 22 points and two high numbers. Bank at Four and Bank at 30 would both hit. Watch the High Cards would stay, because the 8 and 11 make a duplicate more likely.</p>
+        <ul>
+          <li><strong>Bank at Four.</strong> Stay once you have four distinct number cards. Modifiers add points and leave the card count unchanged.</li>
+          <li><strong>Bank at 30.</strong> Stay once you have at least 30 round points, including modifiers.</li>
+          <li><strong>Watch the High Cards.</strong> Hit while you hold Second Chance. Otherwise, stay at five numbers, or at three or more when at least two are 8 or higher.</li>
+        </ul>
+        <p>The three bots share a simple default for action cards. Freeze yourself if your rule would stay. Otherwise, freeze the active opponent with the most numbers. For Flip Three, prefer an opponent with several high numbers and no Second Chance, and avoid a player with six numbers when there’s a safer target. Give spare Second Chance cards to the eligible opponent with the lowest match score. <a href="./coach.html">Open the table coach</a> · <a href="./tabletop.pdf">Print the rules</a></p>
+      </section>
+
+      <section id="strategies">
+        <h2>How all 17 bots decide</h2>
+        <p>The three tabletop rules above account for three entries in the strategy picker. The other 14 use the following approaches.</p>
+        <h3>Three baselines</h3>
+        <ul>
+          <li><strong>Random (<code>random</code>).</strong> Picks uniformly among the legal choices, including action targets.</li>
+          <li><strong>Always Hit (<code>always-hit</code>).</strong> Takes a card whenever it can and uses the shared targeting rule.</li>
+          <li><strong>Always Stay (<code>always-stay</code>).</strong> Banks as soon as it can and uses the shared targeting rule.</li>
+        </ul>
+        <h3>Three ways to estimate the next draw</h3>
+        <ul>
+          <li><strong>Baseline probabilities (<code>frequency-ev</code>).</strong> Compares the expected value of hitting once and then banking against staying now. It starts from the published deck frequencies and subtracts its own cards.</li>
+          <li><strong>Card counter (<code>count-ev</code>).</strong> Uses the same calculation with the public history of draws and discards, accounting for reshuffles. This changes the probability of improving or busting.</li>
+          <li><strong>Counter with targeting (<code>count-targets</code>).</strong> Keeps the counted Hit or Stay decision and weighs opponents’ scores, duplicate risk, and proximity to seven when targeting action cards.</li>
+        </ul>
+        <h3>Eight learned policies</h3>
+        <p>The tree learns yes-or-no splits. The neural net combines the same 28 features in two hidden layers. Both receive observable information such as your score and cards, the other players’ visible progress, and the action being evaluated. To label choices, the study played each legal move through the same sampled deck orders.</p>
+        <div class="table-scroll"><table>
+          <thead><tr><th scope="col">Model</th><th scope="col">Training target</th><th scope="col">Targeting</th></tr></thead>
+          <tbody>
+            <tr><td>Decision tree · round</td><td>Round points</td><td>Shared rule</td></tr>
+            <tr><td>Decision tree · match</td><td>Match wins</td><td>Shared rule</td></tr>
+            <tr><td>Decision tree · round + targets</td><td>Round points</td><td>Tree ranks legal targets</td></tr>
+            <tr><td>Decision tree · match + targets</td><td>Match wins</td><td>Tree ranks legal targets</td></tr>
+            <tr><td>Neural net · round</td><td>Round points</td><td>Shared rule</td></tr>
+            <tr><td>Neural net · match</td><td>Match wins</td><td>Shared rule</td></tr>
+            <tr><td>Neural net · round + targets</td><td>Round points</td><td>Network ranks legal targets</td></tr>
+            <tr><td>Neural net · match + targets</td><td>Match wins</td><td>Network ranks legal targets</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="results">
+        <h2>What held up across fresh deals</h2>
+        <p><strong>Watch the High Cards was the strongest tabletop rule.</strong> It won 27.91% and 29.26% of matches in the primary and confirmation four-player panels. It also busted less often than the other tabletop rules in the primary panel.</p>
+        <p><strong>Counting helped even when the decision formula stayed the same.</strong> The counted version gained 1.73 and 2.28 percentage points over baseline frequencies in those panels. The counter with custom targeting had the highest observed win rate in the four main panels.</p>
+        <p><strong>Round points were the stronger training target in this study.</strong> The round-trained neural net beat the match-trained net by 6.98 and 8.20 points in the two four-player panels. The trees showed the same pattern. In a fresh follow-up, the round-trained tree and network finished close to Watch the High Cards. Allowing these models to select their own action targets gave mixed results.</p>
+        <p>The main and targeting studies totaled 191,616 held-out simulated matches. Every focal strategy played every seat against the same lineups on paired seeds. The percentages describe those simulated fields. <a href="https://github.com/The-CarL/flip7-strategy-lab/blob/flip7-benchmark/reports/README.md">Full benchmark and intervals</a> · <a href="./research.html">Methodology</a></p>
+      </section>
+
+      <section id="flip-three">
+        <h2>When to take Flip Three</h2>
+        <p>We compared four overrides across the 17 strategies. <strong>Always take</strong> self-targets whenever possible. <strong>Always pass</strong> chooses an opponent whenever there is one. The <strong>hand-size rule</strong> takes with zero or one number when none are 8 or higher. With Second Chance it also takes at zero to three numbers or at six. <strong>Counted risk</strong> estimates the probability of a bust using the remaining deck and considers match score and alternative targets.</p>
+        <p><strong>Pass by default.</strong> With four or five numbers and no Second Chance, taking the card reduced match wins by 5.1 to 7.7 percentage points in the paired cases. Second Chance alone gave close results in several common positions, and six-card cases were rare.</p>
+        <p><strong>Consider taking it when someone has already banked 200 or more and your score would lose if the round ended now.</strong> Taking the extra cards raised the estimated chance of winning from 6.4% to 9.0% in one set and from 6.8% to 8.8% in the other. The highest-value part of the decision in that situation is a chance to catch up before the round ends.</p>
+        <p>The Flip Three study ran 469,440 full league matches and compared 39,077 voluntary decisions both ways. <a href="./#flip-three">Explore the decision groups</a> · <a href="https://github.com/The-CarL/flip7-strategy-lab/blob/flip7-benchmark/reports/flip-three/README.md">Full Flip Three study</a></p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

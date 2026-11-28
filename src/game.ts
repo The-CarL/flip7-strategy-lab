@@ -69,7 +69,7 @@ function emptySeat(total = 0, busts = 0, flips = 0): Seat {
   };
 }
 
-export function roundScore(seat: PublicSeat): number {
+export function roundScore(seat: Pick<PublicSeat, "status" | "numberPoints" | "plus" | "doubled">): number {
   return seat.status === "busted" ? 0 : seat.numberPoints * (seat.doubled ? 2 : 1) + seat.plus;
 }
 

@@ -8,7 +8,7 @@ A reproducible Flip 7 strategy lab for benchmarking tabletop rules, card countin
 
 ## Browser app
 
-The web app runs paired bot tournaments, seeded replay inspection, and the Flip Three decision explorer in your browser. The simulation worker loads the same engine and trained model asset as the command-line lab.
+Choose a strategy to follow and assign a strategy to each of 2–17 opponents in the [browser lab](https://flip7.carloperottino.com/). Watch the resulting bot match, step through its replay, or open the paired tournament to compare two strategies across many deals. Use the [table coach](https://flip7.carloperottino.com/coach.html) during a physical game and the [strategy blog](https://flip7.carloperottino.com/blog.html) to read all 17 policies and the findings. The simulation worker loads the same engine and trained models as the command-line lab.
 
 ```sh
 npm ci

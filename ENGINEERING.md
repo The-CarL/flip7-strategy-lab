@@ -2,9 +2,9 @@
 
 ## Browser release
 
-The app provides paired bot tournaments, seeded bot replay inspection, aggregated Flip Three decisions, and printable tabletop rules. It uses the existing TypeScript engine and exported models. Simulation work runs in a Web Worker and has no account, database, or server-compute requirement.
+The home page lets you choose a bot strategy to follow and configure each opponent before watching a match. It also provides paired tournaments and aggregated Flip Three decisions. The physical-table coach stores just its visible card selections and rule in browser storage. The strategy blog explains the 17 policies, targeting variants, and benchmark results. It uses the existing TypeScript engine and exported models. Simulation work runs in a Web Worker and has no account, database, or server-compute requirement.
 
-Build with `npm ci` and `npm run web:build`. The static release is `dist/`. Running behind HTTP or HTTPS lets the browser load the worker, trained models, and published benchmark JSON. Use `npm run check` and `npm test` for source verification. A browser check should exercise a full tournament, replay to a winning seat, switch the decision cohort, and open the printable rules. Verify at phone and desktop widths.
+Build with `npm ci` and `npm run web:build`. The static release is `dist/`. Running behind HTTP or HTTPS lets the browser load the worker, trained models, and published benchmark JSON. Use `npm run check` and `npm test` for source verification. A browser check should exercise matchup setup, the replay through the winner, the coach through a reload and new-round reset, the blog, and the paired tournament. Verify at phone and desktop widths.
 
 ## Hosting
 

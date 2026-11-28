@@ -8,6 +8,15 @@ import type { PublicSeat, View } from "./game.ts";
 export type Policy = (view: View, random: Random) => number;
 export const TABLETOP = ["bank-four", "bank-30", "watch-high"] as const;
 
+export type TabletopStrategy = typeof TABLETOP[number];
+type TabletopHand = Pick<PublicSeat, "numberCount" | "highCount" | "shield"> & { points: number };
+
+export function tabletopShouldStay(strategy: TabletopStrategy, hand: TabletopHand): boolean {
+  if (strategy === "bank-four") return hand.numberCount >= 4;
+  if (strategy === "bank-30") return hand.points >= 30;
+  return !hand.shield && (hand.numberCount >= 5 || (hand.numberCount >= 3 && hand.highCount >= 2));
+}
+
 type StoppingRule = (view: View) => number;
 
 function actor(view: View): PublicSeat {
@@ -133,13 +142,11 @@ export const BASE_POLICIES: Readonly<Record<string, Policy>> = {
   random: (view, random) => view.decision.legal[random.int(view.decision.legal.length)],
   "always-stay": withTargets(() => STAY),
   "always-hit": withTargets(() => HIT),
-  "bank-four": withTargets(view => actor(view).numberCount >= 4 ? STAY : HIT),
-  "bank-30": withTargets(view => roundScore(actor(view)) >= 30 ? STAY : HIT),
-  "watch-high": withTargets(view => {
-    const { shield, numberCount, highCount } = actor(view);
-    const ready = numberCount >= 5 || (numberCount >= 3 && highCount >= 2);
-    return !shield && ready ? STAY : HIT;
-  }),
+  ...Object.fromEntries(TABLETOP.map(strategy => [strategy, withTargets(view => {
+    const own = actor(view);
+    const { numberCount, highCount, shield } = own;
+    return tabletopShouldStay(strategy, { numberCount, highCount, shield, points: roundScore(own) }) ? STAY : HIT;
+  })])),
   "frequency-ev": withTargets(view => valueTurn(view, false)),
   "count-ev": withTargets(view => valueTurn(view, true)),
   "count-targets": view => view.decision.kind === "turn" ? valueTurn(view, true) : countTarget(view),

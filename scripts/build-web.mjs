@@ -28,21 +28,13 @@ const cases = flip.situations.map((set, i) => ({
       opponentWin: row.opponentWin, winDifference: row.winDifference }];
   })),
 }));
-const featured = cases[1].rows.behind;
-const pct = score => (score * 100).toFixed(1);
-let homepage = await readFile(fromRoot("web/index.html"), "utf8");
-homepage = homepage.replaceAll("{{DECISIONS}}", flip.situations.reduce((n, set) => n + set.decisions, 0).toLocaleString("en-US"))
-  .replaceAll("{{PASS_WIN}}", pct(featured.opponentWin))
-  .replaceAll("{{TAKE_WIN}}", pct(featured.selfWin));
-
 await mkdir(output, { recursive: true });
 await Promise.all([
   build({
     absWorkingDir: new URL("../", import.meta.url).pathname,
-    entryPoints: ["web/app.ts", "web/worker.ts"], outdir: new URL("assets/", output).pathname,
+    entryPoints: ["web/app.ts", "web/worker.ts", "web/coach.ts"], outdir: new URL("assets/", output).pathname,
     format: "esm", platform: "browser", target: "es2022", bundle: true, minify: true,
   }),
-  writeFile(new URL("index.html", output), homepage),
   writeFile(new URL("benchmarks.json", output), JSON.stringify({
     benchmark: {
       games: main.games,
@@ -50,7 +42,7 @@ await Promise.all([
     },
     cases,
   })),
-  ...["research.html", "style.css", "icon.png"].map(file => cp(fromRoot("web/" + file), new URL(file, output))),
+  ...["index.html", "blog.html", "coach.html", "research.html", "style.css", "icon.png"].map(file => cp(fromRoot("web/" + file), new URL(file, output))),
   cp(fromRoot("models/trained.json"), new URL("models.json", output)),
   cp(fromRoot("docs/tabletop.pdf"), new URL("tabletop.pdf", output)),
 ]);

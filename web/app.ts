@@ -17,6 +17,12 @@ const lineup = element<HTMLSelectElement>("lineup");
 const deals = element<HTMLSelectElement>("blocks");
 const startSeed = element<HTMLInputElement>("seed");
 const replaySeed = element<HTMLInputElement>("replay-seed");
+const focusStrategy = element<HTMLSelectElement>("focus-strategy");
+const focusFlip = element<HTMLSelectElement>("focus-flip");
+const opponentCount = element<HTMLSelectElement>("opponent-count");
+const opponentChoices = element("opponent-choices");
+const defaultOpponents = ["bank-four", "count-ev", "mlp-round", "bank-30", "tree-round"];
+const seatChoices = Array.from({ length: 17 }, (_, i) => defaultOpponents[i % defaultOpponents.length]);
 const runButton = element<HTMLButtonElement>("run");
 const cancel = element<HTMLButtonElement>("cancel");
 const status = element("run-status");
@@ -40,6 +46,22 @@ function choices(select: HTMLSelectElement, options: Record<string, string>, sel
 
 function opponents() {
   return lineups[lineup.value as keyof typeof lineups].slice(0, Number(players.value) - 1);
+}
+
+function showMatchOpponents() {
+  const options = seatChoices.slice(0, Number(opponentCount.value)).map((strategy, i) => {
+    const label = document.createElement("label");
+    const title = document.createElement("span");
+    title.id = `opponent-label-${i + 1}`;
+    title.textContent = `Opponent ${i + 1}`;
+    const select = document.createElement("select");
+    select.setAttribute("aria-labelledby", title.id);
+    choices(select, strategies, strategy);
+    select.addEventListener("change", () => { seatChoices[i] = select.value; });
+    label.append(title, select);
+    return label;
+  });
+  opponentChoices.replaceChildren(...options);
 }
 
 function showLineup() {
@@ -192,7 +214,7 @@ function seek(index: number) {
     const label = document.createElement("small");
     const policy = document.createElement("span");
     const points = document.createElement("strong");
-    label.textContent = `SEAT ${seat + 1}`;
+    label.textContent = seat === 0 ? "FOCUS · SEAT 1" : `SEAT ${seat + 1}`;
     policy.textContent = nameOf(name);
     points.textContent = `${totals[seat]} pts`;
     entry.append(label, policy, points);
@@ -210,7 +232,8 @@ function seek(index: number) {
 function loadReplay(event?: SubmitEvent) {
   event?.preventDefault();
   pause();
-  const names = [strategyA.value + flipA.value, ...opponents()];
+  const names = [focusStrategy.value + focusFlip.value, ...seatChoices.slice(0, Number(opponentCount.value))];
+  const seed = replaySeed.value === "" ? crypto.getRandomValues(new Uint32Array(1))[0] : replaySeed.valueAsNumber;
   replayWorker?.terminate();
   loadButton.disabled = true;
   replayStatus.textContent = "Loading replay…";
@@ -221,7 +244,7 @@ function loadReplay(event?: SubmitEvent) {
     replayStatus.textContent = message;
   };
   try {
-    replayWorker = workerFor({ kind: "replay", seed: replaySeed.valueAsNumber, names }, reply => {
+    replayWorker = workerFor({ kind: "replay", seed, names }, reply => {
       if (reply.kind !== "replay") return;
       currentReplay = reply.replay;
       scrubber.max = String(reply.replay.events.length - 1);
@@ -255,6 +278,11 @@ function showCase() {
   element("case-size").textContent = `${count(row.decisions)} sampled decisions · ${set.label.toLowerCase()} group`;
 }
 
+choices(focusStrategy, strategies, "watch-high");
+choices(focusFlip, preferences, "");
+choices(opponentCount, Object.fromEntries(Array.from({ length: 16 }, (_, i) => [i + 2, String(i + 2)])), "3");
+showMatchOpponents();
+opponentCount.addEventListener("change", showMatchOpponents);
 choices(strategyA, strategies, "watch-high");
 choices(strategyB, strategies, "count-ev");
 choices(flipA, preferences, "");
@@ -270,6 +298,9 @@ cancel.addEventListener("click", () => {
 element<HTMLFormElement>("replay-form").addEventListener("submit", loadReplay);
 prior.addEventListener("click", () => { pause(); seek(cursor - 1); });
 next.addEventListener("click", () => { pause(); seek(cursor + 1); });
+element("skip-result").addEventListener("click", () => {
+  if (currentReplay) seek(currentReplay.events.length - 1);
+});
 scrubber.addEventListener("input", () => { pause(); seek(scrubber.valueAsNumber); });
 playButton.addEventListener("click", () => {
   if (timer) return pause();
@@ -280,7 +311,6 @@ playButton.addEventListener("click", () => {
 situation.addEventListener("change", showCase);
 cohort.addEventListener("change", showCase);
 
-loadReplay();
 fetch(new URL("../benchmarks.json", import.meta.url)).then(response => {
   if (!response.ok) throw new Error("Published data unavailable.");
   return response.json() as Promise<Published>;

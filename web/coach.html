@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Get Hit, Stay and action-card advice while you play Flip 7 at a physical table.">
+  <meta name="theme-color" content="#f7f4ec">
+  <title>Table coach · Flip 7 Strategy Lab</title>
+  <link rel="icon" href="./icon.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./assets/coach.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="./"><span class="mark" aria-hidden="true">7</span> Flip 7 <span>Strategy Lab</span></a>
+      <nav aria-label="Main">
+        <a href="./#replay">Matchups</a>
+        <a href="./coach.html" aria-current="page">Table coach</a>
+        <a href="./blog.html">Strategy blog</a>
+      </nav>
+      <a class="header-source" href="./tabletop.pdf">Print the rules</a>
+    </div>
+  </header>
+  <main id="main" class="frame">
+    <section class="page-intro">
+      <h1>Table <em>coach</em></h1>
+      <p>Tap the cards in front of you at the physical table. The coach updates as your hand changes.</p>
+    </section>
+    <div class="coach-layout">
+      <form id="coach-form" class="coach-controls" autocomplete="off">
+        <div class="form-grid">
+          <label>Rule<select id="coach-strategy"></select></label>
+          <label>Decision<select id="coach-decision">
+            <option value="turn">Hit or Stay</option>
+            <option value="flip-three">I drew Flip Three</option>
+            <option value="freeze">I drew Freeze</option>
+            <option value="second-chance">I have a spare Second Chance</option>
+          </select></label>
+        </div>
+        <fieldset>
+          <legend>Your number cards</legend>
+          <div id="coach-numbers" class="number-buttons"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Score modifiers</legend>
+          <div id="coach-pluses" class="number-buttons modifiers"></div>
+        </fieldset>
+        <label class="check-option"><input id="coach-shield" type="checkbox"> I have Second Chance</label>
+        <fieldset id="coach-action-settings" hidden>
+          <legend>Action context</legend>
+          <label class="check-option"><input id="coach-alone" type="checkbox"> I’m the last active player</label>
+          <label class="check-option" id="chase-label"><input id="coach-chase" type="checkbox"> Someone has banked 200 or more and would beat me</label>
+        </fieldset>
+        <div class="coach-footer"><button type="button" class="button secondary" id="coach-reset">New round</button>
+          <p class="fine">Your selections are saved on this device.</p></div>
+      </form>
+
+      <aside class="coach-result" aria-label="Recommendation">
+        <div class="coach-score"><span>Current round score</span><strong id="coach-points">0</strong></div>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="coach-advice">Hit</h2>
+          <p id="coach-reason"></p>
+        </div>
+        <a href="./blog.html#table-rules">How the tabletop rules work →</a>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
