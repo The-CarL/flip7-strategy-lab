@@ -1,0 +1,78 @@
+{
+  "training": { "seed": 1000000, "matches": 1000, "worlds": 8, "fitSeed": 17 },
+  "development": {
+    "name": "Four-player development",
+    "players": 4,
+    "seed": 2000000,
+    "blocksPerLineup": 128,
+    "opponents": [
+      ["random", "bank-four", "bank-30"],
+      ["always-hit", "watch-high", "bank-four"],
+      ["always-stay", "bank-30", "frequency-ev"]
+    ]
+  },
+  "panels": [
+    {
+      "name": "Four-player primary",
+      "players": 4,
+      "seed": 3000000,
+      "blocksPerLineup": 256,
+      "opponents": [
+        ["bank-four", "bank-30", "watch-high"],
+        ["always-hit", "watch-high", "frequency-ev"],
+        ["bank-30", "frequency-ev", "count-targets"],
+        ["bank-four", "tree-round", "count-ev"]
+      ]
+    },
+    {
+      "name": "Four-player confirmation",
+      "players": 4,
+      "seed": 4000000,
+      "blocksPerLineup": 192,
+      "opponents": [
+        ["bank-four", "bank-four", "frequency-ev"],
+        ["always-hit", "bank-30", "watch-high"],
+        ["bank-30", "watch-high", "count-ev"],
+        ["watch-high", "count-targets", "mlp-match-targets"]
+      ]
+    },
+    {
+      "name": "Three-player check",
+      "players": 3,
+      "seed": 5000000,
+      "blocksPerLineup": 128,
+      "opponents": [
+        ["bank-four", "bank-30"],
+        ["watch-high", "count-ev"],
+        ["frequency-ev", "mlp-match"]
+      ]
+    },
+    {
+      "name": "Six-player check",
+      "players": 6,
+      "seed": 6000000,
+      "blocksPerLineup": 128,
+      "opponents": [
+        ["bank-four", "bank-30", "watch-high", "always-hit", "frequency-ev"],
+        ["bank-four", "watch-high", "frequency-ev", "count-ev", "tree-match"],
+        ["bank-30", "watch-high", "count-ev", "count-targets", "mlp-match-targets"]
+      ]
+    }
+  ],
+  "policies": [
+    "random", "always-stay", "always-hit", "bank-four", "bank-30", "watch-high",
+    "frequency-ev", "count-ev", "count-targets", "tree-round", "tree-match",
+    "mlp-round", "mlp-match", "tree-match-targets", "mlp-match-targets"
+  ],
+  "comparisons": [
+    ["count-ev", "frequency-ev"],
+    ["count-targets", "count-ev"],
+    ["tree-match", "tree-round"],
+    ["mlp-match", "mlp-round"],
+    ["tree-match-targets", "tree-match"],
+    ["mlp-match-targets", "mlp-match"],
+    ["count-ev", "tabletop-nominee"],
+    ["tree-match", "tabletop-nominee"],
+    ["mlp-match", "tabletop-nominee"]
+  ]
+}

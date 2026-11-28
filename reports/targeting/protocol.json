@@ -1,0 +1,122 @@
+{
+  "training": {
+    "seed": 1000000,
+    "matches": 1000,
+    "worlds": 8,
+    "fitSeed": 17
+  },
+  "development": {
+    "name": "Four-player development",
+    "players": 4,
+    "seed": 2000000,
+    "blocksPerLineup": 128,
+    "opponents": [
+      [
+        "random",
+        "bank-four",
+        "bank-30"
+      ],
+      [
+        "always-hit",
+        "watch-high",
+        "bank-four"
+      ],
+      [
+        "always-stay",
+        "bank-30",
+        "frequency-ev"
+      ]
+    ]
+  },
+  "panels": [
+    {
+      "name": "Round-trained targeting primary",
+      "players": 4,
+      "seed": 8000000,
+      "blocksPerLineup": 192,
+      "opponents": [
+        [
+          "bank-four",
+          "bank-30",
+          "watch-high"
+        ],
+        [
+          "watch-high",
+          "frequency-ev",
+          "count-ev"
+        ],
+        [
+          "always-hit",
+          "bank-30",
+          "tree-match"
+        ]
+      ]
+    },
+    {
+      "name": "Round-trained targeting confirmation",
+      "players": 4,
+      "seed": 9000000,
+      "blocksPerLineup": 192,
+      "opponents": [
+        [
+          "bank-30",
+          "watch-high",
+          "watch-high"
+        ],
+        [
+          "bank-four",
+          "frequency-ev",
+          "mlp-match-targets"
+        ],
+        [
+          "watch-high",
+          "tree-round",
+          "count-targets"
+        ]
+      ]
+    }
+  ],
+  "policies": [
+    "watch-high",
+    "count-ev",
+    "count-targets",
+    "tree-round",
+    "tree-round-targets",
+    "mlp-round",
+    "mlp-round-targets"
+  ],
+  "comparisons": [
+    [
+      "tree-round-targets",
+      "tree-round"
+    ],
+    [
+      "mlp-round-targets",
+      "mlp-round"
+    ],
+    [
+      "tree-round",
+      "tabletop-nominee"
+    ],
+    [
+      "mlp-round",
+      "tabletop-nominee"
+    ],
+    [
+      "tree-round-targets",
+      "tabletop-nominee"
+    ],
+    [
+      "mlp-round-targets",
+      "tabletop-nominee"
+    ],
+    [
+      "count-ev",
+      "mlp-round"
+    ],
+    [
+      "count-targets",
+      "mlp-round-targets"
+    ]
+  ]
+}

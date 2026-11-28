@@ -1,0 +1,457 @@
+{
+  "inputs": {
+    "protocolSha256": "2bcd8800a564f8570c0cf7b22cb9586ccab2f95c5efcc5e01f0dd7816d264d38",
+    "modelsSha256": "35d7e7b435aa04970463ed184f2f497255b5fad2c095c942475041864d238815"
+  },
+  "nominee": "watch-high",
+  "selection": {
+    "name": "Four-player development",
+    "players": 4,
+    "dealBlocks": 384,
+    "gamesPerPolicy": 1536,
+    "games": 4608,
+    "rows": [
+      {
+        "name": "bank-four",
+        "win": {
+          "mean": 0.2923177083333333,
+          "lower": 0.27252634506574064,
+          "upper": 0.312109071600926
+        },
+        "byOpponent": [
+          0.32421875,
+          0.26953125,
+          0.283203125
+        ],
+        "bustRate": 0.4046594450215166,
+        "flipRate": 0.0007419498441905327,
+        "meanFinalPoints": 163.146484375
+      },
+      {
+        "name": "bank-30",
+        "win": {
+          "mean": 0.318359375,
+          "lower": 0.2975456091472353,
+          "upper": 0.3391731408527647
+        },
+        "byOpponent": [
+          0.361328125,
+          0.271484375,
+          0.322265625
+        ],
+        "bustRate": 0.37994487074424493,
+        "flipRate": 0.0022349698279073233,
+        "meanFinalPoints": 168.791015625
+      },
+      {
+        "name": "watch-high",
+        "win": {
+          "mean": 0.3489583333333333,
+          "lower": 0.32772650332459374,
+          "upper": 0.3701901633420729
+        },
+        "byOpponent": [
+          0.375,
+          0.36328125,
+          0.30859375
+        ],
+        "bustRate": 0.31627167411221324,
+        "flipRate": 0.008328916483682896,
+        "meanFinalPoints": 173.537109375
+      }
+    ],
+    "differences": []
+  },
+  "panels": [
+    {
+      "name": "Round-trained targeting primary",
+      "players": 4,
+      "dealBlocks": 576,
+      "gamesPerPolicy": 2304,
+      "games": 16128,
+      "rows": [
+        {
+          "name": "watch-high",
+          "win": {
+            "mean": 0.3107638888888889,
+            "lower": 0.29377027731749944,
+            "upper": 0.32775750046027835
+          },
+          "byOpponent": [
+            0.3268229166666667,
+            0.23307291666666666,
+            0.3723958333333333
+          ],
+          "bustRate": 0.3094068557545027,
+          "flipRate": 0.012253736861564463,
+          "meanFinalPoints": 168.13368055555554
+        },
+        {
+          "name": "count-ev",
+          "win": {
+            "mean": 0.3237847222222222,
+            "lower": 0.3065098326134821,
+            "upper": 0.34105961183096234
+          },
+          "byOpponent": [
+            0.3190104166666667,
+            0.2643229166666667,
+            0.3880208333333333
+          ],
+          "bustRate": 0.2868996329982448,
+          "flipRate": 0.016116164033827988,
+          "meanFinalPoints": 171.76996527777777
+        },
+        {
+          "name": "count-targets",
+          "win": {
+            "mean": 0.34765625,
+            "lower": 0.32949153488318045,
+            "upper": 0.36582096511681955
+          },
+          "byOpponent": [
+            0.33984375,
+            0.2825520833333333,
+            0.4205729166666667
+          ],
+          "bustRate": 0.28652160135206506,
+          "flipRate": 0.01679518326819478,
+          "meanFinalPoints": 173.58984375
+        },
+        {
+          "name": "tree-round",
+          "win": {
+            "mean": 0.3077256944444444,
+            "lower": 0.2896813148922256,
+            "upper": 0.32577007399666325
+          },
+          "byOpponent": [
+            0.3020833333333333,
+            0.24479166666666666,
+            0.3763020833333333
+          ],
+          "bustRate": 0.30768007632373984,
+          "flipRate": 0.013727672655960142,
+          "meanFinalPoints": 168.13498263888889
+        },
+        {
+          "name": "tree-round-targets",
+          "win": {
+            "mean": 0.3111979166666667,
+            "lower": 0.29365521708665293,
+            "upper": 0.32874061624668044
+          },
+          "byOpponent": [
+            0.2838541666666667,
+            0.2421875,
+            0.4075520833333333
+          ],
+          "bustRate": 0.3075463743676223,
+          "flipRate": 0.0140177065767285,
+          "meanFinalPoints": 169.58940972222223
+        },
+        {
+          "name": "mlp-round",
+          "win": {
+            "mean": 0.3116319444444444,
+            "lower": 0.29380334667136787,
+            "upper": 0.32946054221752097
+          },
+          "byOpponent": [
+            0.3098958333333333,
+            0.24739583333333334,
+            0.3776041666666667
+          ],
+          "bustRate": 0.3183484776024231,
+          "flipRate": 0.01424092672299272,
+          "meanFinalPoints": 167.88628472222223
+        },
+        {
+          "name": "mlp-round-targets",
+          "win": {
+            "mean": 0.3090277777777778,
+            "lower": 0.2903950792923116,
+            "upper": 0.32766047626324396
+          },
+          "byOpponent": [
+            0.2955729166666667,
+            0.24609375,
+            0.3854166666666667
+          ],
+          "bustRate": 0.32006093397068863,
+          "flipRate": 0.014865787676629721,
+          "meanFinalPoints": 169.98263888888889
+        }
+      ],
+      "differences": [
+        {
+          "first": "tree-round-targets",
+          "second": "tree-round",
+          "winDifference": {
+            "mean": 0.003472222222222222,
+            "lower": -0.014700313187620722,
+            "upper": 0.021644757632065165
+          }
+        },
+        {
+          "first": "mlp-round-targets",
+          "second": "mlp-round",
+          "winDifference": {
+            "mean": -0.0026041666666666665,
+            "lower": -0.021887993155899635,
+            "upper": 0.0166796598225663
+          }
+        },
+        {
+          "first": "tree-round",
+          "second": "watch-high",
+          "winDifference": {
+            "mean": -0.0030381944444444445,
+            "lower": -0.024183883336434057,
+            "upper": 0.01810749444754517
+          }
+        },
+        {
+          "first": "mlp-round",
+          "second": "watch-high",
+          "winDifference": {
+            "mean": 0.0008680555555555555,
+            "lower": -0.019961433664035147,
+            "upper": 0.02169754477514626
+          }
+        },
+        {
+          "first": "tree-round-targets",
+          "second": "watch-high",
+          "winDifference": {
+            "mean": 0.00043402777777777775,
+            "lower": -0.021399286793818924,
+            "upper": 0.022267342349374476
+          }
+        },
+        {
+          "first": "mlp-round-targets",
+          "second": "watch-high",
+          "winDifference": {
+            "mean": -0.001736111111111111,
+            "lower": -0.024074733946363322,
+            "upper": 0.020602511724141098
+          }
+        },
+        {
+          "first": "count-ev",
+          "second": "mlp-round",
+          "winDifference": {
+            "mean": 0.012152777777777778,
+            "lower": -0.008503549472107628,
+            "upper": 0.03280910502766318
+          }
+        },
+        {
+          "first": "count-targets",
+          "second": "mlp-round-targets",
+          "winDifference": {
+            "mean": 0.038628472222222224,
+            "lower": 0.015566544330002274,
+            "upper": 0.06169040011444217
+          }
+        }
+      ]
+    },
+    {
+      "name": "Round-trained targeting confirmation",
+      "players": 4,
+      "dealBlocks": 576,
+      "gamesPerPolicy": 2304,
+      "games": 16128,
+      "rows": [
+        {
+          "name": "watch-high",
+          "win": {
+            "mean": 0.2578125,
+            "lower": 0.24252699461904026,
+            "upper": 0.27309800538095974
+          },
+          "byOpponent": [
+            0.2682291666666667,
+            0.27734375,
+            0.22786458333333334
+          ],
+          "bustRate": 0.30833199205965983,
+          "flipRate": 0.010622887493964268,
+          "meanFinalPoints": 164.50824652777777
+        },
+        {
+          "name": "count-ev",
+          "win": {
+            "mean": 0.3025173611111111,
+            "lower": 0.28502484110424775,
+            "upper": 0.32000988111797446
+          },
+          "byOpponent": [
+            0.3125,
+            0.3177083333333333,
+            0.27734375
+          ],
+          "bustRate": 0.2796157374925792,
+          "flipRate": 0.01635274434669977,
+          "meanFinalPoints": 170.33506944444446
+        },
+        {
+          "name": "count-targets",
+          "win": {
+            "mean": 0.2999131944444444,
+            "lower": 0.2831229130966225,
+            "upper": 0.3167034757922663
+          },
+          "byOpponent": [
+            0.30859375,
+            0.3216145833333333,
+            0.26953125
+          ],
+          "bustRate": 0.2821105851979346,
+          "flipRate": 0.016404905335628227,
+          "meanFinalPoints": 170.99001736111111
+        },
+        {
+          "name": "tree-round",
+          "win": {
+            "mean": 0.2530381944444444,
+            "lower": 0.23738952737934937,
+            "upper": 0.26868686150953947
+          },
+          "byOpponent": [
+            0.2578125,
+            0.26953125,
+            0.23177083333333334
+          ],
+          "bustRate": 0.30541209382397244,
+          "flipRate": 0.014095115128039595,
+          "meanFinalPoints": 164.96788194444446
+        },
+        {
+          "name": "tree-round-targets",
+          "win": {
+            "mean": 0.2669270833333333,
+            "lower": 0.2499150874562416,
+            "upper": 0.28393907921042505
+          },
+          "byOpponent": [
+            0.2786458333333333,
+            0.2786458333333333,
+            0.24348958333333334
+          ],
+          "bustRate": 0.30606746416639724,
+          "flipRate": 0.015033947623666343,
+          "meanFinalPoints": 165.47395833333334
+        },
+        {
+          "name": "mlp-round",
+          "win": {
+            "mean": 0.2625868055555556,
+            "lower": 0.2461733178010097,
+            "upper": 0.27900029331010145
+          },
+          "byOpponent": [
+            0.2604166666666667,
+            0.2864583333333333,
+            0.24088541666666666
+          ],
+          "bustRate": 0.31180772126035056,
+          "flipRate": 0.015700612969136465,
+          "meanFinalPoints": 166.44401041666666
+        },
+        {
+          "name": "mlp-round-targets",
+          "win": {
+            "mean": 0.2790798611111111,
+            "lower": 0.26204071510035926,
+            "upper": 0.29611900712186295
+          },
+          "byOpponent": [
+            0.2916666666666667,
+            0.2877604166666667,
+            0.2578125
+          ],
+          "bustRate": 0.31383607261789664,
+          "flipRate": 0.015630035449564938,
+          "meanFinalPoints": 166.92881944444446
+        }
+      ],
+      "differences": [
+        {
+          "first": "tree-round-targets",
+          "second": "tree-round",
+          "winDifference": {
+            "mean": 0.013888888888888888,
+            "lower": -0.003465216645742057,
+            "upper": 0.031242994423519833
+          }
+        },
+        {
+          "first": "mlp-round-targets",
+          "second": "mlp-round",
+          "winDifference": {
+            "mean": 0.016493055555555556,
+            "lower": -0.0019211875656237228,
+            "upper": 0.03490729867673484
+          }
+        },
+        {
+          "first": "tree-round",
+          "second": "watch-high",
+          "winDifference": {
+            "mean": -0.004774305555555556,
+            "lower": -0.02467551478019845,
+            "upper": 0.015126903669087338
+          }
+        },
+        {
+          "first": "mlp-round",
+          "second": "watch-high",
+          "winDifference": {
+            "mean": 0.004774305555555556,
+            "lower": -0.014412312538500834,
+            "upper": 0.023960923649611946
+          }
+        },
+        {
+          "first": "tree-round-targets",
+          "second": "watch-high",
+          "winDifference": {
+            "mean": 0.009114583333333334,
+            "lower": -0.01266260638283532,
+            "upper": 0.03089177304950199
+          }
+        },
+        {
+          "first": "mlp-round-targets",
+          "second": "watch-high",
+          "winDifference": {
+            "mean": 0.021267361111111112,
+            "lower": 0.000026026687612097643,
+            "upper": 0.042508695534610126
+          }
+        },
+        {
+          "first": "count-ev",
+          "second": "mlp-round",
+          "winDifference": {
+            "mean": 0.03993055555555555,
+            "lower": 0.01937923139258895,
+            "upper": 0.060481879718522154
+          }
+        },
+        {
+          "first": "count-targets",
+          "second": "mlp-round-targets",
+          "winDifference": {
+            "mean": 0.020833333333333332,
+            "lower": -0.001131215273893673,
+            "upper": 0.042797881940560334
+          }
+        }
+      ]
+    }
+  ]
+}

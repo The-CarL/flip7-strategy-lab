@@ -1,0 +1,21 @@
+{
+  "name": "flip7-strategy-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test --test-isolation=none",
+    "replay": "node src/cli.ts replay",
+    "tournament": "node src/cli.ts tournament",
+    "study": "node src/cli.ts study",
+    "generate": "node src/cli.ts generate"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  }
+}
