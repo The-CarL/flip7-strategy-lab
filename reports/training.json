@@ -1,0 +1,105 @@
+{
+  "fit_seed": 17,
+  "data": {
+    "seed": 1000000,
+    "matches": 1000,
+    "worlds": 8
+  },
+  "splits": {
+    "train": {
+      "matches": 800,
+      "decisions": 7132,
+      "actions": 18918
+    },
+    "validation": {
+      "matches": 100,
+      "decisions": 890,
+      "actions": 2366
+    },
+    "test": {
+      "matches": 100,
+      "decisions": 892,
+      "actions": 2342
+    }
+  },
+  "continuations": 189008,
+  "models": {
+    "tree-round": {
+      "nodes": 369,
+      "mse": 0.019389058529404795,
+      "all": {
+        "decisions": 884,
+        "best_action_rate": 0.6549773755656109,
+        "mean_regret": 0.06405542986425339
+      },
+      "turn": {
+        "decisions": 498,
+        "best_action_rate": 0.8192771084337349,
+        "mean_regret": 0.025619143239625167
+      },
+      "target": {
+        "decisions": 386,
+        "best_action_rate": 0.4430051813471503,
+        "mean_regret": 0.11364421416234889
+      }
+    },
+    "mlp-round": {
+      "epoch": 57,
+      "mse": 0.019148156902344237,
+      "all": {
+        "decisions": 884,
+        "best_action_rate": 0.669683257918552,
+        "mean_regret": 0.0613829185520362
+      },
+      "turn": {
+        "decisions": 498,
+        "best_action_rate": 0.821285140562249,
+        "mean_regret": 0.025568942436412317
+      },
+      "target": {
+        "decisions": 386,
+        "best_action_rate": 0.4740932642487047,
+        "mean_regret": 0.1075885146804836
+      }
+    },
+    "tree-match": {
+      "nodes": 273,
+      "mse": 0.010973552000448182,
+      "all": {
+        "decisions": 628,
+        "best_action_rate": 0.535031847133758,
+        "mean_regret": 0.09235668789808917
+      },
+      "turn": {
+        "decisions": 323,
+        "best_action_rate": 0.5944272445820433,
+        "mean_regret": 0.0781733746130031
+      },
+      "target": {
+        "decisions": 305,
+        "best_action_rate": 0.4721311475409836,
+        "mean_regret": 0.10737704918032787
+      }
+    },
+    "mlp-match": {
+      "epoch": 79,
+      "mse": 0.01111833424516431,
+      "all": {
+        "decisions": 628,
+        "best_action_rate": 0.5302547770700637,
+        "mean_regret": 0.09514331210191083
+      },
+      "turn": {
+        "decisions": 323,
+        "best_action_rate": 0.5975232198142415,
+        "mean_regret": 0.08359133126934984
+      },
+      "target": {
+        "decisions": 305,
+        "best_action_rate": 0.45901639344262296,
+        "mean_regret": 0.10737704918032787
+      }
+    }
+  },
+  "source_sha256": "77b63950fe8becde9e6b13b3b06a698a1097ae76ee3a687d2a4bc3de745b44b4"
+}

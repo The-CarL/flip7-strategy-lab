@@ -1,0 +1,212 @@
+{
+  "panels": [
+    {
+      "name": "Four-player primary",
+      "players": 4,
+      "seed": 11000000,
+      "blocksPerLineup": 192,
+      "opponents": [
+        [
+          "bank-four",
+          "bank-30",
+          "watch-high"
+        ],
+        [
+          "watch-high",
+          "frequency-ev",
+          "count-targets"
+        ],
+        [
+          "bank-30",
+          "count-ev",
+          "mlp-round"
+        ]
+      ],
+      "policies": [
+        "random",
+        "always-stay",
+        "always-hit",
+        "bank-four",
+        "bank-30",
+        "watch-high",
+        "frequency-ev",
+        "count-ev",
+        "count-targets",
+        "tree-round",
+        "tree-match",
+        "mlp-round",
+        "mlp-match",
+        "tree-match-targets",
+        "mlp-match-targets",
+        "tree-round-targets",
+        "mlp-round-targets"
+      ]
+    },
+    {
+      "name": "Four-player confirmation",
+      "players": 4,
+      "seed": 12000000,
+      "blocksPerLineup": 192,
+      "opponents": [
+        [
+          "bank-four",
+          "watch-high",
+          "frequency-ev"
+        ],
+        [
+          "watch-high",
+          "count-targets",
+          "tree-round"
+        ],
+        [
+          "bank-30",
+          "mlp-round-targets",
+          "count-ev"
+        ]
+      ],
+      "policies": [
+        "random",
+        "always-stay",
+        "always-hit",
+        "bank-four",
+        "bank-30",
+        "watch-high",
+        "frequency-ev",
+        "count-ev",
+        "count-targets",
+        "tree-round",
+        "tree-match",
+        "mlp-round",
+        "mlp-match",
+        "tree-match-targets",
+        "mlp-match-targets",
+        "tree-round-targets",
+        "mlp-round-targets"
+      ]
+    },
+    {
+      "name": "Three-player check",
+      "players": 3,
+      "seed": 13000000,
+      "blocksPerLineup": 96,
+      "opponents": [
+        [
+          "bank-four",
+          "watch-high"
+        ],
+        [
+          "count-ev",
+          "mlp-round"
+        ]
+      ],
+      "policies": [
+        "random",
+        "bank-four",
+        "bank-30",
+        "watch-high",
+        "frequency-ev",
+        "count-ev",
+        "count-targets",
+        "tree-round",
+        "mlp-round"
+      ]
+    },
+    {
+      "name": "Six-player check",
+      "players": 6,
+      "seed": 14000000,
+      "blocksPerLineup": 96,
+      "opponents": [
+        [
+          "bank-four",
+          "bank-30",
+          "watch-high",
+          "frequency-ev",
+          "count-ev"
+        ],
+        [
+          "bank-30",
+          "watch-high",
+          "count-ev",
+          "count-targets",
+          "tree-round"
+        ]
+      ],
+      "policies": [
+        "random",
+        "bank-four",
+        "bank-30",
+        "watch-high",
+        "frequency-ev",
+        "count-ev",
+        "count-targets",
+        "tree-round",
+        "mlp-round"
+      ]
+    }
+  ],
+  "situations": [
+    {
+      "seed": 15000000,
+      "matches": 8000,
+      "worlds": 12,
+      "tables": [
+        [
+          "bank-four",
+          "bank-30",
+          "watch-high",
+          "frequency-ev"
+        ],
+        [
+          "bank-30",
+          "watch-high",
+          "count-ev",
+          "count-targets"
+        ],
+        [
+          "bank-four",
+          "watch-high",
+          "frequency-ev",
+          "tree-round"
+        ],
+        [
+          "watch-high",
+          "count-ev",
+          "count-targets",
+          "mlp-round"
+        ]
+      ]
+    },
+    {
+      "seed": 16000000,
+      "matches": 8000,
+      "worlds": 12,
+      "tables": [
+        [
+          "bank-30",
+          "watch-high",
+          "count-targets",
+          "mlp-match"
+        ],
+        [
+          "watch-high",
+          "frequency-ev",
+          "count-ev",
+          "tree-round"
+        ],
+        [
+          "bank-four",
+          "count-ev",
+          "count-targets",
+          "mlp-round"
+        ],
+        [
+          "bank-30",
+          "watch-high",
+          "tree-match",
+          "mlp-round-targets"
+        ]
+      ]
+    }
+  ]
+}

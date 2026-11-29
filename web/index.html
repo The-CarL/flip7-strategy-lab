@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pick the strategies for a bot match, get advice for a physical table, and explore the Flip 7 research.">
+  <meta name="theme-color" content="#f7f4ec">
+  <title>Flip 7 Strategy Lab</title>
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./assets/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="./"><span class="mark" aria-hidden="true">7</span> Flip 7 <span>Strategy Lab</span></a>
+      <nav aria-label="Main">
+        <a href="#replay" aria-current="page">Matchups</a>
+        <a href="./coach.html">Table coach</a>
+        <a href="./blog.html">Strategy blog</a>
+      </nav>
+      <a class="header-source" href="https://github.com/The-CarL/flip7-strategy-lab">GitHub <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+  <main id="main" class="frame">
+    <section class="page-intro" aria-labelledby="page-title">
+      <h1 id="page-title">Flip 7 <em>Strategy Lab</em></h1>
+      <p>Pick a strategy to follow, choose each opponent, and watch a full bot match.</p>
+    </section>
+
+    <section id="replay" class="section" aria-labelledby="replay-title">
+      <div class="workbench matchup">
+        <form id="replay-form" class="controls matchup-controls">
+          <h2 id="replay-title">Set up a matchup</h2>
+          <div class="form-grid">
+            <label>Strategy to follow<select id="focus-strategy"></select></label>
+            <label>Number of opponents<select id="opponent-count"></select></label>
+          </div>
+          <fieldset class="select-opponents">
+            <legend>Opponent strategies</legend>
+            <div id="opponent-choices" class="form-grid"></div>
+          </fieldset>
+          <details>
+            <summary>Flip Three and replay seed</summary>
+            <div class="form-grid detail-controls">
+              <label>Flip Three · focus<select id="focus-flip"></select></label>
+              <label>Replay seed<input type="number" id="replay-seed" min="0" max="4294967295" placeholder="Random" inputmode="numeric"></label>
+            </div>
+          </details>
+          <button class="button primary" id="load-replay" type="submit">Watch match <span aria-hidden="true">→</span></button>
+          <a class="matchup-about" href="./blog.html#strategies">Strategy guide</a>
+        </form>
+        <div class="results matchup-view">
+          <h3>Match replay</h3>
+          <p class="fine" id="replay-status" role="status">Start a match to follow its plays and scores.</p>
+          <div id="replay-content" hidden>
+            <div class="replay-scores" id="replay-scores"></div>
+            <div class="event"><span id="replay-round" class="eyebrow"></span><p id="replay-event"></p></div>
+            <div class="playback">
+              <button type="button" class="button secondary" id="previous" aria-label="Previous event">←</button>
+              <button type="button" class="button secondary" id="play">Play</button>
+              <button type="button" class="button secondary" id="next" aria-label="Next event">→</button>
+              <button type="button" class="button secondary" id="skip-result">Show result</button>
+              <input type="range" id="scrubber" aria-label="Replay position" min="0" max="0" value="0">
+              <output id="event-number"></output>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="flip-three" class="section" aria-labelledby="flip-title">
+      <div class="section-heading">
+        <h2 id="flip-title">Take it or pass it?</h2>
+        <p>Explore Flip Three decisions replayed both ways on matched deals.</p>
+      </div>
+      <div class="decision-panel">
+        <div>
+          <label>Situation<select id="situation"></select></label>
+          <label>Decision sample<select id="cohort"><option value="1">Confirmation</option><option value="0">Primary</option></select></label>
+          <p id="case-advice"></p>
+        </div>
+        <div class="case-results">
+          <p class="eyebrow">SIMULATED MATCH WIN RATE</p>
+          <div id="case-bars"></div>
+          <p class="difference" id="case-difference"></p>
+          <p class="fine" id="case-size"></p>
+        </div>
+      </div>
+    </section>
+
+    <details id="simulator" class="section research-controls">
+      <summary>Run a paired tournament</summary>
+      <p class="fine">Compare two strategies across many deals. Each plays every seat against the same opponents.</p>
+      <div class="workbench">
+        <form id="tournament-form" class="controls">
+          <h3>Set up a comparison</h3>
+          <div class="form-grid">
+            <label>Strategy A<select id="strategy-a" name="a"></select></label>
+            <label>Strategy B<select id="strategy-b" name="b"></select></label>
+            <label>Players<select id="players" name="players"><option>3</option><option selected>4</option><option>6</option></select></label>
+            <label>Opponents<select id="lineup" name="lineup"><option value="tabletop">Tabletop</option><option value="mixed" selected>Mixed</option><option value="learned">Learned</option></select></label>
+          </div>
+          <p id="lineup-detail" class="fine"></p>
+          <details>
+            <summary>Flip Three, deals and seed</summary>
+            <div class="form-grid detail-controls">
+              <label>Flip Three · A<select id="flip-a" name="flipA"></select></label>
+              <label>Flip Three · B<select id="flip-b" name="flipB"></select></label>
+              <label>Deals<select id="blocks" name="blocks"><option>24</option><option selected>64</option><option>128</option><option>256</option></select></label>
+              <label>First seed<input id="seed" name="seed" type="number" min="0" max="4294967000" value="7300000" required inputmode="numeric"></label>
+            </div>
+          </details>
+          <button id="run" class="button primary" type="submit">Run simulation <span aria-hidden="true">→</span></button>
+          <button id="cancel" class="button secondary" type="button" hidden>Cancel</button>
+        </form>
+        <div class="results">
+          <div class="results-heading">
+            <div><p class="eyebrow" id="result-source">PUBLISHED BENCHMARK</p><h3>Match win rate</h3></div>
+            <output id="match-count"></output>
+          </div>
+          <div id="bars"></div>
+          <p id="difference" class="difference" hidden></p>
+          <div class="run-status">
+            <progress id="run-progress" aria-label="Tournament progress" max="64" value="0" hidden></progress>
+            <p id="run-status" class="fine" role="status">Run a comparison to see results for your lineup.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <section class="section tabletop" aria-labelledby="tabletop-title">
+      <div class="section-heading"><h2 id="tabletop-title">Rules for the table</h2><a class="button secondary" href="./tabletop.pdf">Print the three rules <span aria-hidden="true">→</span></a></div>
+      <div class="rule-grid">
+        <article><h3>Bank at Four</h3><p>Stay at four number cards.</p></article>
+        <article><h3>Bank at 30</h3><p>Stay at 30 round points, including modifiers.</p></article>
+        <article><h3>Watch the High Cards</h3><p>Hit with Second Chance. Otherwise, stay at five numbers, or at three or more if at least two are 8 or higher.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="frame footer">
+    <span>Flip 7 Strategy Lab</span>
+    <a href="./blog.html">Strategy blog</a><a href="./coach.html">Table coach</a>
+    <a href="https://forge.carloperottino.com/">Forge <span aria-hidden="true">→</span></a>
+  </footer>
+</body>
+</html>
