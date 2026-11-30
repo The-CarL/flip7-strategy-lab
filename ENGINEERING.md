@@ -10,4 +10,8 @@ Build with `npm ci` and `npm run web:build`. The static release is `dist/`. Runn
 
 The public hostname is `flip7.carloperottino.com`. The deployment uses a dedicated Vercel project and a single app-specific record in the existing Route 53 zone. Forge lists the app through a PR in [The-CarL/carloperottino-forge](https://github.com/The-CarL/carloperottino-forge). Source and release history belong to this repository. Provider IDs and operation records belong in the private project inventory.
 
-Deploy the tested static output from the intended source revision. Verify the HTTPS page, static worker and data files, and a simulated match from the public address before describing the site as live.
+### Git-backed releases
+
+The **Flip 7 web checks** job installs the lockfile, runs the tests and TypeScript check, and builds the static site on Node 26, matching Vercel. It runs on pull requests targeting `main` and on pushes to `main`. Require this check on `main` before merging.
+
+The Vercel Git connection uses `main` for production. Work on pull-request branches gets a protected preview. Verify the preview before merging. For production verification, record the Vercel deployment ID and its linked GitHub commit in the private release inventory, then check the public page, worker and data files, and a simulated match.
