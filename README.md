@@ -16,7 +16,7 @@ npm run web:build
 python3 -m http.server 4176 --bind 127.0.0.1 --directory dist
 ```
 
-Open `http://127.0.0.1:4176/`. The build is a static directory and uses no application server. [Hosting and verification notes](ENGINEERING.md)
+Open `http://127.0.0.1:4176/`. The build is a static directory and uses no application server. [Hosting decision](docs/hosting.md) · [Engineering and release notes](ENGINEERING.md)
 
 ## Run the lab
 
